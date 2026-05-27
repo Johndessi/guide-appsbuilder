@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide GitHub + Railway — @AppsBuilder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#05050F;font-family:'Inter',sans-serif;color:#fff;line-height:1.6;}
+.hero{background:linear-gradient(160deg,#0D0D22 0%,#050510 100%);padding:60px 24px 48px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06);}
+.hero h1{font-size:clamp(28px,6vw,48px);font-weight:900;line-height:1.05;margin-bottom:16px;}
+.hero h1 .p{background:linear-gradient(135deg,#8B5CF6,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero h1 .g{background:linear-gradient(135deg,#10B981,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:16px;color:rgba(255,255,255,.5);max-width:480px;margin:0 auto 28px;}
+.container{max-width:680px;margin:0 auto;padding:0 20px 80px;}
+.step{margin-bottom:32px;}
+.step-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}
+.step-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;}
+.step-num.p{background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.35);color:#A78BFA;}
+.step-num.g{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.35);color:#34D399;}
+.step-title{font-size:20px;font-weight:800;}
+.step-body{padding-left:50px;font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;}
+.tip{background:rgba(139,92,246,.07);border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:14px 16px;margin:14px 0;}
+.tip.green{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.18);}
+.tip.amber{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.18);}
+.tip-title{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A78BFA;margin-bottom:6px;}
+.tip.green .tip-title{color:#34D399;}
+.tip.amber .tip-title{color:#FBBF24;}
+.tip-body{font-size:13px;color:rgba(255,255,255,.6);}
+.code{background:#0A0A1E;border:1px solid rgba(139,92,246,.15);border-radius:10px;padding:14px 16px;font-family:'Fira Code',monospace;font-size:13px;color:#A78BFA;margin:12px 0;}
+.divider{height:1px;background:rgba(255,255,255,.05);margin:32px 0;}
+.cycle-table{width:100%;border-collapse:collapse;margin:20px 0;}
+.cycle-table td{padding:12px 16px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.05);}
+.cycle-table td:first-child{font-weight:800;color:#A78BFA;background:rgba(139,92,246,.06);}
+.cycle-table td:last-child{color:rgba(255,255,255,.7);}
+.cta-box{background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(16,185,129,.08));border:1px solid rgba(139,92,246,.2);border-radius:16px;padding:36px 24px;text-align:center;margin-top:48px;}
+.cta-box h2{font-size:28px;font-weight:900;margin-bottom:10px;}
+.cta-box p{font-size:15px;color:rgba(255,255,255,.45);margin-bottom:20px;}
+.cta-link{display:inline-block;background:linear-gradient(135deg,#7C3AED,#059669);color:#fff;font-weight:800;font-size:14px;padding:12px 28px;border-radius:12px;text-decoration:none;}
+.footer{text-align:center;padding:40px 24px;border-top:1px solid rgba(255,255,255,.05);font-size:12px;color:rgba(255,255,255,.2);}
+.part-label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:48px 0 8px;}
+.part-label.p{color:rgba(139,92,246,.6);}
+.part-label.g{color:rgba(16,185,129,.6);}
+.part-title{font-size:28px;font-weight:900;margin-bottom:8px;}
+.part-desc{font-size:15px;color:rgba(255,255,255,.45);margin-bottom:32px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;}
+.card{background:#0A0A1E;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px;}
+.card .icon{font-size:24px;margin-bottom:8px;}
+.card h3{font-size:14px;font-weight:800;margin-bottom:4px;}
+.card p{font-size:12px;color:rgba(255,255,255,.4);}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:#A78BFA;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:24px;">📱 @AppsBuilder · Guide Gratuit</div>
+  <h1>De <span class="p">GitHub</span><br>à ton app <span class="g">live</span><br>en 10 étapes</h1>
+  <p>Tu as commenté BUILD. Ce guide est fait pour toi. Suis chaque étape depuis ton téléphone.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.3);">
+    <span>⏱️ 30-45 min</span><span>📱 Mobile only</span><span>🆓 100% gratuit</span><span>🇨🇮 Abidjan</span>
+  </div>
+</div>
+<div class="container">
+  <div style="padding-top:36px;margin-bottom:8px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25);">Ce que tu vas apprendre</div>
+  <div class="cards">
+    <div class="card"><div class="icon">📂</div><h3>GitHub</h3><p>Créer ton compte, ton repo, sauvegarder ton code</p></div>
+    <div class="card"><div class="icon">🚂</div><h3>Railway</h3><p>Déployer ton app en ligne en 30 secondes</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>Claude AI</h3><p>Générer ton code complet en un prompt</p></div>
+    <div class="card"><div class="icon">🌍</div><h3>App Live</h3><p>Accessible partout depuis ton téléphone</p></div>
+  </div>
+  <div class="tip green"><div class="tip-title">📱 Matériel nécessaire</div><div class="tip-body">Uniquement ton smartphone et Chrome. Pas de PC. Secka code depuis un Redmi A3X à Abidjan.</div></div>
+
+  <div class="part-label p">① Partie 1</div>
+  <div class="part-title">GitHub</div>
+  <div class="part-desc">La machine à remonter le temps de ton code. 100M de développeurs l'utilisent. Gratuit pour toujours.</div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num p">1</div><div class="step-title">Ouvre github.com dans Chrome</div></div>
+    <div class="step-body">Tape <strong style="color:#A78BFA;">github.com</strong> dans Chrome. Clique sur <strong style="color:#fff;">Sign up</strong> en haut.</div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num p">2</div><div class="step-title">Crée ton compte</div></div>
+    <div class="step-body">
+      Remplis : email, mot de passe, username.<br><br>
+      <div class="tip"><div class="tip-title">💡 Username</div><div class="tip-body">Choisis quelque chose de mémorable. Secka a choisi <strong style="color:#A78BFA;">Johndessi</strong>. C'est permanent.</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num p">3</div><div class="step-title">Vérifie ton email</div></div>
+    <div class="step-body">
+      GitHub envoie un code 6 chiffres. Ouvre ton email → copie le code → colle dans GitHub.
+      <div class="tip amber"><div class="tip-title">⚠️ Vérifie tes spams</div><div class="tip-body">Si tu ne vois pas l'email dans 2 minutes, vérifie les spams.</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num p">4</div><div class="step-title">Crée ton premier Repository</div></div>
+    <div class="step-body">
+      Clique <strong style="color:#fff;">+</strong> → <strong style="color:#fff;">New repository</strong><br><br>
+      • Nom : <span style="color:#A78BFA;font-family:'Fira Code',monospace;">mon-app-restaurant</span><br>
+      • Visibilité : <strong style="color:#fff;">Public</strong><br>
+      • Coche Initialize with README<br><br>
+      <div class="tip amber"><div class="tip-title">⚠️ Toujours Public</div><div class="tip-body">Railway a besoin de voir ton code pour déployer gratuitement.</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num p">5</div><div class="step-title">Ajoute ton fichier index.html</div></div>
+    <div class="step-body">
+      <strong style="color:#fff;">Add file</strong> → <strong style="color:#fff;">Create new file</strong><br>
+      Nom : <span style="color:#A78BFA;font-family:'Fira Code',monospace;">index.html</span><br>
+      Colle ton code → <strong style="color:#fff;">Commit changes</strong>
+      <div class="tip"><div class="tip-title">📱 Mobile only</div><div class="tip-body">Tout se fait dans Chrome sur github.com. Pas besoin de rien télécharger.</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num p">6</div><div class="step-title">Le Commit — ta sauvegarde</div></div>
+    <div class="step-body">
+      Un commit = une photo de ton code. Tu peux revenir à n'importe quelle version.
+      <div class="code">Message : "ajout page menu restaurant"<br><span style="color:#34D399;">✓ Version sauvegardée pour toujours</span></div>
+    </div>
+  </div>
+
+  <div class="part-label g" style="padding-top:56px;">② Partie 2</div>
+  <div class="part-title">Railway</div>
+  <div class="part-desc">Prend ton code GitHub et le met sur internet en 30 secondes. Gratuit pour démarrer.</div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num g">7</div><div class="step-title">Inscris-toi sur Railway</div></div>
+    <div class="step-body">
+      <div class="code">railway.app</div>
+      Clique <strong style="color:#fff;">Continue with GitHub</strong>. Pas de nouveau compte nécessaire.
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num g">8</div><div class="step-title">Déploie depuis GitHub</div></div>
+    <div class="step-body">
+      <strong style="color:#fff;">New Project</strong> → <strong style="color:#fff;">Deploy from GitHub repo</strong><br>
+      Cherche <span style="color:#34D399;font-family:'Fira Code',monospace;">mon-app-restaurant</span> → clique dessus.<br><br>
+      Railway détecte et déploie automatiquement.
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num g">9</div><div class="step-title">Ton app est live 🎉</div></div>
+    <div class="step-body">
+      Railway te donne une URL. Ton app est accessible partout dans le monde.
+      <div class="code"><span style="color:#34D399;">✓ Deployed to production</span><br><span style="color:#FBBF24;">https://mon-app-production.up.railway.app</span></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="step">
+    <div class="step-header"><div class="step-num g">10</div><div class="step-title">Le cycle magique</div></div>
+    <div class="step-body">
+      <table class="cycle-table">
+        <tr><td>🤖 Claude AI</td><td>Génère le code pour toi</td></tr>
+        <tr><td>📂 GitHub</td><td>Tu commites le code</td></tr>
+        <tr><td>🚂 Railway</td><td>Déploie automatiquement</td></tr>
+        <tr><td>🌍 Internet</td><td>Ton app accessible partout</td></tr>
+        <tr><td>📱 Téléphone</td><td>C'est tout ce dont tu as besoin</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <h2>Tu es maintenant développeur.</h2>
+    <p>Lance ton premier projet aujourd'hui.<br>Suis @AppsBuilder chaque semaine.</p>
+    <a href="https://linktr.ee/appsbuilder.ci" class="cta-link">@AppsBuilder · Tous les liens</a>
+  </div>
+</div>
+<div class="footer">
+  <p>@AppsBuilder · Abidjan, Côte d'Ivoire 🇨🇮 · 2026</p>
+  <p style="margin-top:6px;">linktr.ee/appsbuilder.ci</p>
+</div>
+</body>
+  </html>
